@@ -12,7 +12,7 @@ locals {
   # The following settings are predefined. Change them only if necessary.
   network_name        = "alb-network"        # Network name
   subnet_a_name       = "alb-subnet-a"       # Subnet-a name
-  subnet_b_name       = "alb-subnet-b"       # Subnet-b name
+  subnet_f_name       = "alb-subnet-f"       # Subnet-f name
   subnet_d_name       = "alb-subnet-d"       # Subnet-d name
   security_group_name = "alb-security-group" # Security group name
   static_address_name = "alb-static-address" # Static address name
@@ -29,10 +29,10 @@ resource "yandex_vpc_subnet" "alb-subnet-a" {
   v4_cidr_blocks = ["10.51.0.0/16"]
 }
 
-resource "yandex_vpc_subnet" "alb-subnet-b" {
-  description    = "Subnet-b in the ru-central1-b availability zone for Application Load Balancer network"
-  name           = local.subnet_b_name
-  zone           = "ru-central1-b"
+resource "yandex_vpc_subnet" "alb-subnet-f" {
+  description    = "Subnet-f in the ru-central1-f availability zone for Application Load Balancer network"
+  name           = local.subnet_f_name
+  zone           = "ru-central1-f"
   network_id     = local.network_id
   v4_cidr_blocks = ["10.52.0.0/16"]
 }
@@ -95,6 +95,7 @@ resource "yandex_sws_security_profile" "sws-profile" {
   description    = "Security profile for the Application Load Balancer"
   name           = local.sws_profile_name
   default_action = "ALLOW"
+  disallow_data_processing = true
 
   security_rule {
     description = "Smart protection is enabled in full mode"
